@@ -1,16 +1,45 @@
 ---
-
+import Main from "../layouts/Main.astro";
+const profilePicture = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Main>
+	<div class="profile">
+		<img 
+			src={profilePicture} 
+			alt="Profile Pic"
+			width="100" 
+			height="100" 
+			class="profile__picture"
+		/>
+
+		<div class="profile__details">
+			<h1>Name</h1>
+			<h2>Position</h2>
+			<p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Libero, iure.</p>
+		</div>
+	</div>
+</Main>
+
+<style>
+	.profile {
+		display: flex;
+		align-items: flex-start;
+		flex-wrap: wrap;
+		padding: 1rem 0 3rem 0;
+	}
+
+	.profile__details {
+		flex: 1 0 300px;
+	}
+
+	.profile__details > h1 {
+		margin-top: 0;
+	}
+
+	.profile__picture {
+		border-radius: 50%;
+		margin: 0 2rem 1rem 0;
+		object-fit: cover;
+	}
+</style>
